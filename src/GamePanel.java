@@ -8,7 +8,7 @@ public class GamePanel extends JPanel {
     private int xDelta = 0, yDelta = 0;
     
     public GamePanel() {
-        mouseInputs = new MouseInput();
+        mouseInputs = new MouseInput(this);
         addKeyListener(new KeyboardInputs(this));
         addMouseListener(mouseInputs);
         addMouseMotionListener(mouseInputs);
@@ -24,12 +24,18 @@ public class GamePanel extends JPanel {
         repaint();
     }
 
+    public void setRectPos(int x, int y) {
+        this.xDelta = x;
+        this.yDelta = y;
+        repaint();
+    }
+
     @Override
     public void paintComponent(Graphics g) {
 
         super.paintComponent(g);
 
-        g.fillRect(100 + xDelta, 100 + yDelta, 200, 50);
+        g.fillRect(xDelta, yDelta, 200, 50);
 
     }
 }

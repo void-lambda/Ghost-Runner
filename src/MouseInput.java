@@ -5,13 +5,18 @@ import java.awt.event.MouseMotionListener;
 
 public class MouseInput implements MouseListener, MouseMotionListener {
 
+    private GamePanel gamePanel;
+    public MouseInput(GamePanel gamePanel) {
+        this.gamePanel = gamePanel;
+    }
+    
     @Override
     public void mouseDragged(MouseEvent e) {
     }
 
     @Override
     public void mouseMoved(MouseEvent e) {
-        System.out.println("mouse moved");
+        gamePanel.setRectPos(e.getX(), e.getY());
     }
 
     @Override
