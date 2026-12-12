@@ -11,6 +11,7 @@ public class GameWindow {
         // Creating a window
         window = new JFrame("Ghost Runner");
         window.setSize(400, 400);
+        window.setLocationRelativeTo(null);
         window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         window.setResizable(false);
 
